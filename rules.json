@@ -1,0 +1,25 @@
+{
+  "version": "site-rmse-v1",
+  "training_period": ["2021-01-01", "2024-01-01"],
+  "validation_period": ["2024-01-01", "2025-01-01"],
+  "test_period": ["2025-01-01", "2026-01-01"],
+  "timezone": "Asia/Seoul",
+  "timeline_origin": "2021-01-01",
+  "context_steps": 36,
+  "lead_minutes": [5, 10, 15, 20, 25, 30],
+  "stride": 6,
+  "window_phase": "calendar_input_start_at_minute_00_or_30",
+  "validity": "saved_all_valid_starts; require_observed_water_for_first_difference_and_all_input_steps; score_observed_finite_targets_per_lead_including_zero_changes",
+  "score": "arithmetic_mean_of_six_per_lead_rmse_mm",
+  "precision": "fp32_input_cuda_bf16_autocast_fp32_unclipped_output",
+  "candidate_order": ["cnn_lstm", "chronos2", "persistence"],
+  "checkpoint_root": "results/models/static23_distance_cohorts_ddp_v1",
+  "checkpoints": {
+    "cnn_lstm": {
+      "directory": "unique155__cnn_lstm_static23"
+    },
+    "chronos2": {
+      "directory": "unique155__chronos2_full_static23"
+    }
+  }
+}

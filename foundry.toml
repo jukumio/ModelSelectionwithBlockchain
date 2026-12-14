@@ -1,0 +1,6 @@
+[profile.default]
+src = "contracts"
+test = "contracts_test"
+out = "out"
+cache_path = "forge-cache"
+solc_version = "0.8.28"
